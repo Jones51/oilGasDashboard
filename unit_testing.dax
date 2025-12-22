@@ -1,0 +1,57 @@
+EVALUATE
+    VAR _baseTests = 
+		UNION (
+			ROW(
+				"Test Name", "Refreshed Today",
+				"Expected", TRUE,
+				"Expected Value", FORMAT(UTCTODAY(), "yyyy-mm-dd")
+			),
+			ROW(
+				"Test Name", "Total de poços por tipo",
+				"Expected", TRUE,
+				"Expected Value", "Terra:23085,Mar:6746"
+			),
+			ROW(
+				"Test Name", "Total de poços",
+				"Expected", TRUE,
+				"Expected Value", 25000
+			)
+		)
+	VAR _testWithActual = 
+		ADDCOLUMNS(
+				_baseTests,
+				"Actual Value",
+					SWITCH(
+						[Test Name],
+						"Refreshed Today", FORMAT(TRUNC(MAX(Plan1[CONCLUSAO])), "yyyy-mm-dd"),
+						"Total de Poços por tipo", 
+							VAR TerraValue = CALCULATE(COUNT(Plan1[TERRA_MAR_T]),Plan1[TERRA_MAR_T] = "Terra", Plan1[CONCLUSAO].[Ano] > 1900)
+							VAR MarValue = CALCULATE(COUNT(Plan1[TERRA_MAR_T]),Plan1[TERRA_MAR_T] = "Mar", Plan1[CONCLUSAO].[Ano] > 1900)
+							RETURN "Terra:" & TerraValue & ",Mar:" & MarValue,
+						"Total de poços",
+							VAR TotalPocos = CALCULATE(COUNT(Plan1[TERRA_MAR_T]), Plan1[CONCLUSAO].[Ano] > 1900)
+							RETURN TotalPocos
+					),
+				"Actual",
+					SWITCH(
+						[Test Name],
+						"Refreshed Today", IF(TRUNC(MAX(Plan1[CONCLUSAO])) = UTCTODAY(), TRUE, FALSE),
+						"Total de Poços por tipo", 
+							VAR TerraValue = CALCULATE(COUNT(Plan1[TERRA_MAR_T]),Plan1[TERRA_MAR_T] = "Terra", Plan1[CONCLUSAO].[Ano] > 1900)
+							VAR MarValue = CALCULATE(COUNT(Plan1[TERRA_MAR_T]),Plan1[TERRA_MAR_T] = "Mar", Plan1[CONCLUSAO].[Ano] > 1900)
+							VAR TerraAndMar = "Terra:" & TerraValue & ",Mar:" & MarValue
+							RETURN TerraAndMar = [Expected Value],
+						"Total de poços",
+							VAR TotalPocos = CALCULATE(COUNT(Plan1[TERRA_MAR_T]), Plan1[CONCLUSAO].[Ano] > 1900)
+							RETURN TotalPocos > INT([Expected Value])
+					)
+		)
+
+RETURN 
+	ADDCOLUMNS(
+		_testWithActual,
+		"Result", IF([Actual] = [Expected], "✅ Pass", "❌ FAIL")
+	)
+					
+						
+							
