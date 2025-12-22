@@ -12,13 +12,24 @@ O conjunto de uma base de dados histórica, possuindo um volume muito grande par
 2. Tratamento dos dados em Python/Power Query e conexões no BI.
 4. Desenvolvimento dos visuais da Dashboard.
 5. Melhorias do visual e da navegabilidade.
+6. Criação de testes unitários vizando garantir qualidade dos dados.
+7. Criação de automação no Power Automate para rodar os testes e notificar usuário.
 
 ## 📊 Habilidades 
 -Power Bi: Dax, Power Query, funções e measures, ETL, colunas calculadas, visualização de dados, modelagem de dados.
--Python: Jupyter notebook, Pandas, Análise exploratória dos dados, ETL, Plotagem
+
+-Python: Jupyter notebook, Pandas, Análise exploratória dos dados, ETL, Plotagem.
+
+-Power Automate: Dax, testes unitários, automação.
 
 ## 💡 Insights
 - Base de dados histórica, não contendo dados atualizados (últimos 5 anos), podendo ser decorrente de problemas na extração da base ou falta de atualização.
+
+## 🏅Confiabilidade dos Dados
+Afim de garantir segurança dos dados, foi criado um script DAX de validação e uma automação no Power Automate para verificar diariamente se os dados estão ok e notificar os desenvolvedores
+
+<img width="302" height="535" alt="image" src="https://github.com/user-attachments/assets/01e0aece-ba77-49f7-a733-ee2977b712ec" />
+<img width="845" height="377" alt="image" src="https://github.com/user-attachments/assets/b57feaef-421c-4c14-880a-1dcf959784e6" />
 
 ## 🪄 Projeto Final 
 
