@@ -41,13 +41,8 @@ Um script DAX de validação (`unit_testing.dax`) e uma automação no Power Aut
 
 ## 🪄 Projeto Final
 
-<img width="1296" height="724" alt="image" src="https://github.com/user-attachments/assets/bf5b6a4e-f2da-4e3a-9755-27a4c913834a" />
+<img width="1304" height="749" alt="Captura de tela 2026-11-30 164952" src="https://github.com/user-attachments/assets/b89b6bae-175a-4ce8-a77a-60117958548e" />
 
-<img width="1303" height="721" alt="image" src="https://github.com/user-attachments/assets/bcc612d1-47ec-472b-8de2-fd616cda99f2" />
+<img width="1437" height="799" alt="Captura de tela 2026-11-30 170032" src="https://github.com/user-attachments/assets/5e10dbf2-18f7-4e8a-9efa-63f8524b5a08" />
 
-<img width="1286" height="719" alt="image" src="https://github.com/user-attachments/assets/71aa24bb-a86f-4dfa-ae4e-a6aae5c21bd6" />
-
-## 🗺️ Próximos passos
-- Publicar uma versão navegável ou um GIF do dashboard.
-- Documentar a origem da base e o significado das medidas.
-- Atualizar a base histórica.
+<img width="1439" height="796" alt="Captura de tela 2026-11-30 165609" src="https://github.com/user-attachments/assets/b3ca7abb-e378-4d7e-97fc-2c2d6785d8ee" />
