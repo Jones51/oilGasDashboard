@@ -7,14 +7,10 @@ Projeto de análise de uma base de dados de poços de óleo e gás: revisão e t
 Uma base histórica com grande volume de registros dificulta análises gerenciais rápidas sobre a situação do negócio. A proposta é automatizar o tratamento dos dados e reunir em um dashboard as informações que apoiam a tomada de decisão.
 
 ## 🧱 Arquitetura
-```mermaid
-flowchart LR
-    A["Planilha de poços"] --> B["Tratamento em Python e Power Query"]
-    B --> C["Modelo e medidas DAX no Power BI"]
-    C --> D["Dashboard"]
-    C --> E["Testes DAX"]
-    E --> F["Notificação no Power Automate"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/arquitetura-dark.png">
+  <img alt="Arquitetura: planilha de poços tratada em Python, modelo no Power BI com Power Query e DAX, dashboard e testes DAX com notificação pelo Power Automate." src="img/arquitetura.png" width="100%">
+</picture>
 
 ## 🎓 Metodologia
 1. Carregamento do arquivo base.
