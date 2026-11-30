@@ -1,0 +1,142 @@
+table Plan1
+	lineageTag: ac4b5d8e-e14c-47f8-ad80-095dea490841
+
+	measure Ultimos_5_anos = CALCULATE(COUNT('Plan1'[POCO]),FILTER(Plan1,Plan1[CONCLUSAO] >= EDATE(TODAY(),-12*5)))
+		formatString: 0
+		lineageTag: b4de8e25-d378-48e4-8917-2a35fedec86e
+
+	column OPERADOR
+		dataType: string
+		lineageTag: 1b68b135-b124-439c-809e-daf0729cb7da
+		summarizeBy: none
+		sourceColumn: OPERADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column ESTADO
+		dataType: string
+		lineageTag: d2034d11-89b4-43e3-8e50-4e1f46ec3480
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: ESTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column BACIA
+		dataType: string
+		lineageTag: 2c231520-c741-4fe0-b94d-ad93bf9f5905
+		summarizeBy: none
+		sourceColumn: BACIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPO
+		dataType: string
+		lineageTag: 4336a596-ace2-4570-a799-7d258ee6ec85
+		summarizeBy: none
+		sourceColumn: CAMPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TERRA_MAR
+		dataType: string
+		lineageTag: afd9e9bc-afd9-45c1-8fe6-1bc2dd53ba06
+		summarizeBy: none
+		sourceColumn: TERRA_MAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA
+		dataType: string
+		lineageTag: 187d69f6-93f1-40a9-8643-b2854148a025
+		summarizeBy: none
+		sourceColumn: CATEGORIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITUACAO
+		dataType: string
+		lineageTag: a0ab3122-3a05-435e-aca9-abc4fbe22b80
+		summarizeBy: none
+		sourceColumn: SITUACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONCLUSAO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 95eff580-9ac0-4923-8a2e-a635565c3b01
+		summarizeBy: none
+		sourceColumn: CONCLUSAO
+
+		variation Variation
+			isDefault
+			relationship: cf960d98-7c09-49b0-ac53-b9bee1f8f85f
+			defaultHierarchy: LocalDateTable_e23ec585-622e-46d5-9f2d-12a89161d79f.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TITULARIDADE
+		dataType: string
+		lineageTag: 32e103c4-7692-4fc4-8d93-ef4a90c751c6
+		summarizeBy: none
+		sourceColumn: TITULARIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column POCO
+		dataType: string
+		lineageTag: 2c3608b7-b36d-4bc1-a51a-af32af87eac1
+		summarizeBy: none
+		sourceColumn: POCO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TERRA_MAR_T
+		dataType: string
+		lineageTag: b2f8e8da-09f7-4bf0-b6c8-d9e6d3582b08
+		summarizeBy: none
+		sourceColumn: TERRA_MAR_T
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocalCompleto = [ESTADO] & ", Brasil"
+		lineageTag: 6cdc5fb1-7b4a-49ee-8811-3cb0368576c8
+		dataCategory: Place
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Plan1 = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\link_\Desktop\Empregos\Processo Morning Star\Tabela-de-pocos.xlsx"), null, true),
+				    Plan1_Sheet = Fonte{[Item="Plan1",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Plan1_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"POCO", type text}, {"OPERADOR", type text}, {"ESTADO", type text}, {"BACIA", type text}, {"CAMPO", type text}, {"TERRA_MAR", type text}, {"CATEGORIA", type text}, {"SITUACAO", type text}, {"CONCLUSAO", type datetime}, {"TITULARIDADE", type text}}),
+				    #"Dividir Coluna por Delimitador" = Table.SplitColumn(#"Tipo Alterado", "POCO", Splitter.SplitTextByEachDelimiter({"-"}, QuoteStyle.Csv, false), {"POCO.1", "POCO.2"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Dividir Coluna por Delimitador",{{"POCO.1", Int64.Type}, {"POCO.2", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado1",{"POCO.1"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Colunas Removidas",{{"POCO.2", "POCO"}}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Colunas Renomeadas",{{"CONCLUSAO", type date}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado2",null,#date(1900, 1, 1),Replacer.ReplaceValue,{"CONCLUSAO"}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Valor Substituído", "TERRA_MAR_T", each if [TERRA_MAR] = "T" then "Terra" else if [TERRA_MAR] = "M" then "Mar" else null),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Coluna Condicional Adicionada",null,0,Replacer.ReplaceValue,{"POCO", "OPERADOR", "ESTADO", "BACIA", "CAMPO", "TERRA_MAR", "CATEGORIA", "SITUACAO", "CONCLUSAO", "TITULARIDADE", "TERRA_MAR_T"}),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Valor Substituído1",{{"CONCLUSAO", type date}}),
+				    #"Colocar Cada Palavra Em Maiúscula" = Table.TransformColumns(
+				    #"Tipo Alterado3",
+				    {
+				        {"CAMPO", each if Value.Is(_, type text) and _ <> "0" then Text.Proper(_) else _, type text},
+				        {"SITUACAO", each if Value.Is(_, type text) and _ <> "0" then Text.Proper(_) else _, type text}
+				    }
+				)
+				in
+				    #"Colocar Cada Palavra Em Maiúscula"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

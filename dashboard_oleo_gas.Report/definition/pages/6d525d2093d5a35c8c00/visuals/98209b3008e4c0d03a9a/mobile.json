@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.10.0/schema.json",
+  "position": {
+    "x": 159.90742817683059,
+    "y": 43.910953282299538,
+    "z": 12000,
+    "height": 61.749778053233726,
+    "width": 148.43488367210364,
+    "tabOrder": 13000
+  }
+}
