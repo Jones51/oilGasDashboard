@@ -1,0 +1,5 @@
+relationship cf960d98-7c09-49b0-ac53-b9bee1f8f85f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Plan1.CONCLUSAO
+	toColumn: LocalDateTable_e23ec585-622e-46d5-9f2d-12a89161d79f.Date
+
