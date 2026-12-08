@@ -1,48 +1,48 @@
-# Dashboard de Óleo e Gás
+# Oil & Gas Dashboard · Power BI
 
-## 🛠️ Introdução
-Projeto de análise de uma base de dados de poços de óleo e gás: revisão e tratamento dos dados (ETL) com Power Query e DAX, análise exploratória em Python e um dashboard interativo em Power BI.
+Where are oil and gas wells in Brazil concentrated, onshore and offshore, and how did well completions change over time? Data preparation in Python and Power Query, DAX measures, an interactive Power BI dashboard and data tests. The dashboard interface is in Portuguese.
 
-## 📝 Problema de Negócio
-Uma base histórica com grande volume de registros dificulta análises gerenciais rápidas sobre a situação do negócio. A proposta é automatizar o tratamento dos dados e reunir em um dashboard as informações que apoiam a tomada de decisão.
+<img width="1304" height="749" alt="Overview page: wells per month and year, onshore and offshore totals, and wells by basin" src="https://github.com/user-attachments/assets/b89b6bae-175a-4ce8-a77a-60117958548e" />
 
-## 🧱 Arquitetura
+## 🎯 Business problem
+
+A historical base with about 30 thousand wells does not give a quick view of where the wells are and how activity changed. The dashboard brings those answers together, filtered by field, completion date, category, basin and state.
+
+## ✅ Results
+
+- **29.8k wells** in the overview: **23,085 onshore** and **6,746 offshore**
+- **Potiguar is the largest basin**, with 9.25k wells (about 31%), followed by Recôncavo (6.73k) and Sergipe (4.69k)
+- Completions range from 1922 to August 2020
+
+<img width="1437" height="799" alt="Overview page with the filter panel: field, completion date, category, basin and state" src="https://github.com/user-attachments/assets/5e10dbf2-18f7-4e8a-9efa-63f8524b5a08" />
+
+## 🧱 Architecture
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/arquitetura-dark.png">
-  <img alt="Arquitetura: planilha de poços tratada em Python, modelo no Power BI com Power Query e DAX, dashboard e testes DAX com notificação pelo Power Automate." src="img/arquitetura.png" width="100%">
+  <img alt="Architecture: well spreadsheet prepared in Python, Power BI model with Power Query and DAX, dashboard and DAX tests with Power Automate notification" src="img/arquitetura.png" width="100%">
 </picture>
 
-## 🎓 Metodologia
-1. Carregamento do arquivo base.
-2. Tratamento dos dados em Python e Power Query e conexões no Power BI.
-3. Desenvolvimento dos visuais do dashboard.
-4. Melhorias do visual e da navegabilidade.
-5. Criação de testes unitários para garantir a qualidade dos dados.
-6. Criação de uma automação no Power Automate para rodar os testes e notificar o usuário.
+## 🧰 Stack
 
-## 📊 Habilidades
-- **Power BI:** DAX, Power Query, medidas, colunas calculadas, ETL, modelagem e visualização de dados.
-- **Python:** Jupyter Notebook, Pandas, análise exploratória, ETL e gráficos.
-- **Power Automate:** testes unitários com DAX e automação.
+- **Power BI:** DAX, Power Query, measures, calculated columns, data modeling and visualization
+- **Python:** Jupyter Notebook, Pandas, exploratory analysis and ETL
+- **Power Automate:** scheduled run of the DAX tests with e-mail notification
 
-## 💡 Insights
-- A base é histórica e não contém dados atualizados (últimos 5 anos), o que pode decorrer de problemas na extração ou de falta de atualização.
+## 🏅 Data quality
 
-## 🏅 Confiabilidade dos Dados
-Um script DAX de validação (`unit_testing.dax`) e uma automação no Power Automate verificam diariamente se os dados estão corretos e notificam os desenvolvedores.
+[`unit_testing.dax`](unit_testing.dax) checks data freshness and well totals, and a Power Automate flow runs the query and e-mails the result.
 
-<img width="302" height="535" alt="image" src="https://github.com/user-attachments/assets/01e0aece-ba77-49f7-a733-ee2977b712ec" />
-<img width="845" height="377" alt="image" src="https://github.com/user-attachments/assets/b57feaef-421c-4c14-880a-1dcf959784e6" />
+<img width="302" height="535" alt="Power Automate flow: recurrence, query on the dataset, HTML table and e-mail" src="https://github.com/user-attachments/assets/01e0aece-ba77-49f7-a733-ee2977b712ec" />
 
-## ▶️ Como abrir
-1. Baixe o arquivo `dashboard_oleo_gas.pbix` e abra no Power BI Desktop.
-2. Se o Power BI pedir, aponte a fonte de dados para a planilha `Tabela-de-pocos-limpa.xlsx`.
-3. Os testes estão em `unit_testing.dax`.
+## 💻 Run it yourself
 
-## 🪄 Projeto Final
+1. Download `dashboard_oleo_gas.pbix` and open it in Power BI Desktop
+2. If Power BI asks, point the data source to `Tabela-de-pocos-limpa.xlsx`
+3. The tests are in `unit_testing.dax`
 
-<img width="1304" height="749" alt="Captura de tela 2026-11-30 164952" src="https://github.com/user-attachments/assets/b89b6bae-175a-4ce8-a77a-60117958548e" />
+## ⚠️ Known limitations
 
-<img width="1437" height="799" alt="Captura de tela 2026-11-30 170032" src="https://github.com/user-attachments/assets/5e10dbf2-18f7-4e8a-9efa-63f8524b5a08" />
-
-<img width="1439" height="796" alt="Captura de tela 2026-11-30 165609" src="https://github.com/user-attachments/assets/b3ca7abb-e378-4d7e-97fc-2c2d6785d8ee" />
+- The data is historical and ends in August 2020, so the freshness test fails by design of the check
+- The "last 5 years" visual on the results page shows no data
+- Totals differ between pages (29.8k in the overview, 29.4k in the results page)
