@@ -113,7 +113,7 @@ table Plan1
 		mode: import
 		source =
 				let
-				    Fonte = Excel.Workbook(File.Contents("C:\Users\link_\Desktop\Empregos\Processo Morning Star\Tabela-de-pocos.xlsx"), null, true),
+				    Fonte = Excel.Workbook(File.Contents("C:\dados\Tabela-de-pocos.xlsx"), null, true),
 				    Plan1_Sheet = Fonte{[Item="Plan1",Kind="Sheet"]}[Data],
 				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Plan1_Sheet, [PromoteAllScalars=true]),
 				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"POCO", type text}, {"OPERADOR", type text}, {"ESTADO", type text}, {"BACIA", type text}, {"CAMPO", type text}, {"TERRA_MAR", type text}, {"CATEGORIA", type text}, {"SITUACAO", type text}, {"CONCLUSAO", type datetime}, {"TITULARIDADE", type text}}),
