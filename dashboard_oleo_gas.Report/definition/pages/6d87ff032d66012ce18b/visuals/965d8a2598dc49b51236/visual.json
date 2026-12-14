@@ -4,9 +4,9 @@
   "position": {
     "x": 704,
     "y": 96,
-    "width": 268,
-    "height": 102,
     "z": 3000,
+    "height": 102,
+    "width": 268,
     "tabOrder": 5000
   },
   "visual": {
@@ -25,14 +25,14 @@
                           "Entity": "Plan1"
                         }
                       },
-                      "Property": "SITUACAO"
+                      "Property": "TERRA_MAR_T"
                     }
                   },
                   "Function": 5
                 }
               },
-              "queryRef": "Min(Plan1.SITUACAO)",
-              "nativeQueryRef": "Contagem de SITUACAO"
+              "queryRef": "Min(Plan1.TERRA_MAR_T)",
+              "nativeQueryRef": "Contagem de TERRA_MAR_T"
             }
           ]
         }
@@ -49,7 +49,7 @@
                         "Entity": "Plan1"
                       }
                     },
-                    "Property": "SITUACAO"
+                    "Property": "TERRA_MAR_T"
                   }
                 },
                 "Function": 5
@@ -89,6 +89,13 @@
               "expr": {
                 "Literal": {
                   "Value": "30D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
                 }
               }
             }
@@ -136,6 +143,25 @@
         },
         "type": "Categorical",
         "howCreated": "User"
+      },
+      {
+        "name": "75de476146f21aa4cafe",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Plan1"
+                  }
+                },
+                "Property": "TERRA_MAR_T"
+              }
+            },
+            "Function": 5
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

@@ -1,7 +1,7 @@
 table Plan1
 	lineageTag: ac4b5d8e-e14c-47f8-ad80-095dea490841
 
-	measure Ultimos_5_anos = CALCULATE(COUNT('Plan1'[POCO]),FILTER(Plan1,Plan1[CONCLUSAO] >= EDATE(TODAY(),-12*5)))
+	measure Ultimos_5_anos = CALCULATE(COUNT('Plan1'[POCO]),FILTER(Plan1,Plan1[CONCLUSAO] >= EDATE(TODAY(),-12*10)))
 		formatString: 0
 		lineageTag: b4de8e25-d378-48e4-8917-2a35fedec86e
 
