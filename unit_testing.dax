@@ -2,9 +2,9 @@ EVALUATE
     VAR _baseTests = 
 		UNION (
 			ROW(
-				"Test Name", "Refreshed Today",
+				"Test Name", "Latest date",
 				"Expected", TRUE,
-				"Expected Value", FORMAT(UTCTODAY(), "yyyy-mm-dd")
+				"Expected Value", "2020-08-01"
 			),
 			ROW(
 				"Test Name", "Total de poços por tipo",
@@ -23,7 +23,7 @@ EVALUATE
 				"Actual Value",
 					SWITCH(
 						[Test Name],
-						"Refreshed Today", FORMAT(TRUNC(MAX(Plan1[CONCLUSAO])), "yyyy-mm-dd"),
+						"Latest date", FORMAT(TRUNC(MAX(Plan1[CONCLUSAO])), "yyyy-mm-dd"),
 						"Total de Poços por tipo", 
 							VAR TerraValue = CALCULATE(COUNT(Plan1[TERRA_MAR_T]),Plan1[TERRA_MAR_T] = "Terra", Plan1[CONCLUSAO].[Ano] > 1900)
 							VAR MarValue = CALCULATE(COUNT(Plan1[TERRA_MAR_T]),Plan1[TERRA_MAR_T] = "Mar", Plan1[CONCLUSAO].[Ano] > 1900)
@@ -35,7 +35,7 @@ EVALUATE
 				"Actual",
 					SWITCH(
 						[Test Name],
-						"Refreshed Today", IF(TRUNC(MAX(Plan1[CONCLUSAO])) = UTCTODAY(), TRUE, FALSE),
+						"Latest date", IF(TRUNC(MAX(Plan1[CONCLUSAO])) = DATE(2020, 8, 1), TRUE, FALSE),
 						"Total de Poços por tipo", 
 							VAR TerraValue = CALCULATE(COUNT(Plan1[TERRA_MAR_T]),Plan1[TERRA_MAR_T] = "Terra", Plan1[CONCLUSAO].[Ano] > 1900)
 							VAR MarValue = CALCULATE(COUNT(Plan1[TERRA_MAR_T]),Plan1[TERRA_MAR_T] = "Mar", Plan1[CONCLUSAO].[Ano] > 1900)

@@ -4,9 +4,9 @@
   "position": {
     "x": 704,
     "y": 463,
-    "width": 552,
-    "height": 233,
     "z": 1000,
+    "height": 233,
+    "width": 552,
     "tabOrder": 2000
   },
   "visual": {
@@ -167,7 +167,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total Poços Últimos 5 Anos'"
+                  "Value": "'Total Poços Últimos 10 Anos'"
                 }
               }
             }
@@ -176,5 +176,48 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fde67fb84a06d6f3e89d",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "PropertyVariationSource": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Plan1"
+                      }
+                    },
+                    "Name": "Variation",
+                    "Property": "CONCLUSAO"
+                  }
+                },
+                "Hierarchy": "Hierarquia de datas"
+              }
+            },
+            "Level": "Ano"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "87201b12bb69be654662",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Plan1"
+              }
+            },
+            "Property": "Ultimos_5_anos"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

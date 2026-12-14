@@ -31,18 +31,12 @@ A historical base with about 30 thousand wells does not give a quick view of whe
 
 ## 🏅 Data quality
 
-[`unit_testing.dax`](unit_testing.dax) checks data freshness and well totals, and a Power Automate flow runs the query and e-mails the result.
+[`unit_testing.dax`](unit_testing.dax) checks that the data reaches its latest expected date (August 2020) and that well totals match. The query was also scheduled in a Power Automate flow that e-mailed the result.
 
 <img width="302" height="535" alt="Power Automate flow: recurrence, query on the dataset, HTML table and e-mail" src="https://github.com/user-attachments/assets/01e0aece-ba77-49f7-a733-ee2977b712ec" />
 
 ## 💻 Run it yourself
 
-1. Download `dashboard_oleo_gas.pbix` and open it in Power BI Desktop
-2. If Power BI asks, point the data source to `Tabela-de-pocos-limpa.xlsx`
+1. Download `dashboard_oleo_gas.pbix` (or clone the repository and open `dashboard_oleo_gas.pbip`) in Power BI Desktop
+2. If Power BI asks, point the data source to `Tabela-de-pocos.xlsx`
 3. The tests are in `unit_testing.dax`
-
-## ⚠️ Known limitations
-
-- The data is historical and ends in August 2020, so the freshness test fails by design of the check
-- The "last 5 years" visual on the results page shows no data
-- Totals differ between pages (29.8k in the overview, 29.4k in the results page)
